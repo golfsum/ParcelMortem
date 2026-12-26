@@ -1,6 +1,13 @@
 # ParcelMortem
 
-Official pre-launch website for ParcelMortem by ND SOFT LLC.
+Official pre-launch landing page for ParcelMortem by ND SOFT LLC.
 
-A static, dependency-free landing page for the upcoming PC action-horror game. The Steam page is not live yet. Gameplay assets are from the developer's supplied footage.
+The website is dependency-free static HTML/CSS/JS. It intentionally contains no gameplay footage or screenshots and does not link to a Steam listing until one is available. The parcel artwork is an original CSS illustration, not game footage. Once a Steam store URL exists, update the release section and add an official wishlist link.
 
+## Local preview
+
+Run `python3 -m http.server 8000` from the repository root and visit localhost:8000.
+
+## Deployment
+
+The repository is intended for the connected ParcelMortem Vercel project. No backend, analytics tracker, advertising scripts, or personal-data collection are included.
