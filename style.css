@@ -42,3 +42,38 @@ h1{letter-spacing:-.025em}.wordmark{letter-spacing:-.4px}
 .waitlist-box { flex: 1 1 470px; max-width: 510px; width: 100%; }
 .release-copy { flex: 1 1 420px; }
 @media(max-width:700px){.waitlist-box,.release-copy{flex:0 1 auto;max-width:none}.waitlist-input{flex-direction:column}.waitlist-input input{flex:auto}.waitlist-input .btn{width:100%}}
+
+/* Gameplay media and gallery */
+.hero-inner{grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:clamp(24px,4vw,64px);padding-top:70px;padding-bottom:58px;min-height:530px}
+.hero{min-height:0;background:radial-gradient(ellipse at 86% 45%,#32201b 0%,#191310 42%,transparent 75%),linear-gradient(125deg,#171310,#100e0c 88%)}
+.hero h1{font-size:clamp(54px,6.3vw,103px);white-space:nowrap}
+.hero-copy{min-width:0}
+.showcase{position:relative;z-index:3;min-width:0;width:100%;scroll-margin-top:24px}
+.media-label{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 14px;border:1px solid #514239;border-bottom:0;background:#1e1915;font-size:12px}
+.media-label strong{letter-spacing:.1em;text-transform:uppercase;font-size:12px}
+.media-label span{color:#b6a693;font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.video-frame{aspect-ratio:16/9;background:#080706;border:1px solid #514239;box-shadow:0 16px 45px #0008;position:relative;overflow:hidden}
+.video-frame video{display:block;width:100%;height:100%;object-fit:contain;aspect-ratio:16/9;background:#080706}
+.media-note{margin:8px 0 0;color:#a99c8e;font-size:12px}
+.gallery{padding-bottom:60px;scroll-margin-top:10px}
+.gallery-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:35px;margin-bottom:26px}
+.gallery-heading p{margin:0;color:#bcb0a2;font-size:15px;max-width:480px}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.gallery-shot{margin:0;border:1px solid #3e342d;background:#171411;min-width:0}
+.gallery-link{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;background:#0c0b0a}
+.gallery-link img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease,filter .25s ease}
+.gallery-link:hover img{transform:scale(1.035);filter:brightness(1.12)}
+.gallery-link .expand{position:absolute;bottom:9px;right:9px;display:flex;align-items:center;justify-content:center;width:29px;height:29px;border:1px solid #8f7865;background:#110e0cdd;font-size:16px;color:var(--cream)}
+.gallery-shot figcaption{padding:9px 12px;font-weight:700;font-size:13px;color:#e0d4be;border-top:1px solid #3e342d}
+.gallery-dialog{padding:0;border:1px solid #8c6a55;background:#151210;color:var(--cream);max-width:min(94vw,1320px);width:100%;max-height:95vh;box-shadow:0 20px 100px #000d}
+.gallery-dialog::backdrop{background:#050403e8}
+.gallery-dialog-top,.gallery-dialog-controls{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px}
+.gallery-dialog-top p{margin:0;font-weight:700;font-size:16px}
+.gallery-dialog button{padding:8px 12px;border:1px solid #614b3d;background:#251c16;color:var(--cream);cursor:pointer}
+.gallery-dialog button:hover{border-color:var(--cream)}
+.gallery-dialog img{display:block;width:100%;height:auto;max-height:calc(95vh - 115px);object-fit:contain;background:#080706}
+#gallery-position{font-size:12px;color:var(--muted);white-space:nowrap}
+.about{border-top:1px solid var(--border)}
+@media(max-width:1100px){.hero h1{font-size:clamp(42px,6vw,78px)}.hero-inner{gap:24px}.site-header nav{gap:17px}.gallery-grid{gap:13px}}
+@media(max-width:760px){.hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:20px;min-height:initial;padding:36px 5% 24px}.hero h1{font-size:clamp(44px,11.2vw,86px);white-space:normal}.hero-copy{max-width:none}.showcase{max-width:none}.gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.gallery-heading{grid-template-columns:1fr;gap:12px}.gallery{padding-bottom:42px}.site-header nav a:first-child{display:flex}.site-header nav a[href="#about"]{display:none}.site-header nav{gap:12px}.site-header nav .status-link{display:none}.gallery-shot figcaption{padding:8px 10px;font-size:12px}}
+@media(max-width:410px){.site-header nav{gap:10px;font-size:10px}.gallery-grid{grid-template-columns:1fr}.gallery-dialog-top,.gallery-dialog-controls{padding:8px}.gallery-dialog button{font-size:12px}.gallery-dialog-top p{font-size:13px}}

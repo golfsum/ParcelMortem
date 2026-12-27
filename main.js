@@ -84,3 +84,39 @@ unsubscribeButton.addEventListener('click', async () => {
 });
 window.addEventListener('hashchange', showWaitlistMode);
 showWaitlistMode();
+
+// Accessible screenshot viewer. The image links remain usable without JS.
+const galleryDialog = document.querySelector('#gallery-dialog');
+const galleryLinks = Array.from(document.querySelectorAll('.gallery-link'));
+if (galleryDialog && typeof galleryDialog.showModal === 'function' && galleryLinks.length) {
+  const image = document.querySelector('#gallery-image');
+  const caption = document.querySelector('#gallery-caption');
+  const position = document.querySelector('#gallery-position');
+  const close = document.querySelector('#gallery-close');
+  let activeIndex = 0;
+  let origin = null;
+  function showScreenshot(index) {
+    activeIndex = (index + galleryLinks.length) % galleryLinks.length;
+    const link = galleryLinks[activeIndex];
+    image.src = link.href;
+    image.alt = link.querySelector('img').alt;
+    caption.textContent = link.dataset.caption;
+    position.textContent = (activeIndex + 1) + ' / ' + galleryLinks.length;
+  }
+  galleryLinks.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    origin = link;
+    showScreenshot(index);
+    galleryDialog.showModal();
+    close.focus();
+  }));
+  close.addEventListener('click', () => galleryDialog.close());
+  document.querySelector('#gallery-prev').addEventListener('click', () => showScreenshot(activeIndex - 1));
+  document.querySelector('#gallery-next').addEventListener('click', () => showScreenshot(activeIndex + 1));
+  galleryDialog.addEventListener('keydown', event => {
+    if (event.key === 'ArrowLeft') { event.preventDefault(); showScreenshot(activeIndex - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); showScreenshot(activeIndex + 1); }
+  });
+  galleryDialog.addEventListener('close', () => { if (origin) origin.focus(); });
+}
