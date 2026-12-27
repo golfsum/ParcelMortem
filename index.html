@@ -38,7 +38,7 @@
         <h2>Signature required.<br>Survival optional.</h2>
         <p class="intro">A routine delivery shift takes a turn for the worse. In a neighborhood where the HOA controls everything, the customer isn't always what they seem.</p>
         <div class="actions">
-          <a class="btn primary" href="#about">Discover ParcelMortem <span aria-hidden="true">↓</span></a>
+          <a class="btn primary" href="#release">Notify me when Steam goes live <span aria-hidden="true">↓</span></a>
           <button type="button" class="btn secondary" id="share">Share the game <span aria-hidden="true">↗</span></button>
         </div>
         <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
@@ -80,8 +80,21 @@
     <p class="development-note">Features are in development and subject to change.</p>
   </section>
   <section class="section release" id="release">
-    <div class="release-copy"><p class="section-kicker"><span class="dash"></span> RELEASE STATUS</p><h2>Your shift is coming.</h2><p>ParcelMortem is currently in development for PC. The Steam store page is not live yet. Check back for the official announcement.</p></div>
-    <div class="release-box"><span class="status-dot"></span><div><strong>Steam page in preparation</strong><span>Wishlist availability to be announced.</span></div></div>
+    <div class="release-copy"><p class="section-kicker"><span class="dash"></span> RELEASE STATUS</p><h2>Your shift is coming.</h2><p>ParcelMortem is currently in development for PC. The Steam store page is not live yet. Leave your email and we’ll let you know when you can wishlist the game.</p></div>
+    <div class="release-box waitlist-box">
+      <div class="waitlist-heading"><span class="status-dot"></span><div><strong>Steam page in preparation</strong><span>Get the wishlist announcement.</span></div></div>
+      <form id="waitlist-form" action="/api/waitlist" method="post">
+        <label for="waitlist-email">Email address</label>
+        <div class="waitlist-input"><input id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required><button class="btn primary" type="submit">Notify me <span aria-hidden="true">→</span></button></div>
+        <div class="waitlist-trap" aria-hidden="true"><label for="waitlist-website">Leave blank</label><input type="text" id="waitlist-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <label class="consent"><input type="checkbox" name="consent" required><span>I agree to receive the Steam store page announcement by email.</span></label>
+        <p class="waitlist-note">One announcement from ND SOFT LLC. Not a Steam wishlist yet. No mailing list sales.</p>
+        <p class="waitlist-message" id="waitlist-message" role="status" aria-live="polite"></p>
+        <p id="waitlist-removal" hidden>Save your <a id="waitlist-removal-link">remove my email link</a> if you change your mind.</p>
+      </form>
+      <div id="unsubscribe-panel" hidden><p>Remove this email from the Steam notification list?</p><button type="button" class="btn secondary" id="unsubscribe-button">Remove my email</button><p id="unsubscribe-message" role="status" aria-live="polite"></p><a href="#release">Back to signup</a></div>
+      <noscript><p>JavaScript is required to join the notification list.</p></noscript>
+    </div>
   </section>
 </main>
 <footer><div class="footer-brand"><a class="wordmark" href="/" aria-label="ParcelMortem home">PARCEL<span class="red">MORTEM</span><i>.</i></a><span>© 2026 ND SOFT LLC</span></div><p>Contains planned mature horror themes and fictional violence.</p><a href="#main">Back to top ↑</a></footer>

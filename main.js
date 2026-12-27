@@ -21,3 +21,66 @@ share.addEventListener('click', async () => {
     status.textContent = 'Share this address: parcelmortem.com';
   }
 });
+
+const form = document.querySelector('#waitlist-form');
+const message = document.querySelector('#waitlist-message');
+const submit = form.querySelector('button[type="submit"]');
+const removal = document.querySelector('#waitlist-removal');
+const removalLink = document.querySelector('#waitlist-removal-link');
+const unsubscribePanel = document.querySelector('#unsubscribe-panel');
+const unsubscribeButton = document.querySelector('#unsubscribe-button');
+const unsubscribeMessage = document.querySelector('#unsubscribe-message');
+const receiptPattern = /^[a-f0-9]{64}\.[a-f0-9]{64}$/;
+async function waitlistRequest(body) {
+  const response = await fetch('/api/waitlist', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  });
+  const result = await response.json().catch(() => ({}));
+  if (!response.ok || !result.ok) throw new Error(result.error || 'Something went wrong. Please try again.');
+  return result;
+}
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  submit.disabled = true;
+  message.textContent = 'Saving your notification request…';
+  removal.hidden = true;
+  try {
+    const data = new FormData(form);
+    const result = await waitlistRequest({ email: data.get('email'), consent: data.get('consent') === 'on', website: data.get('website') });
+    message.textContent = "You're on the list. We'll email you when the Steam store page is live.";
+    if (result.receipt && receiptPattern.test(result.receipt)) {
+      removalLink.href = '#unsubscribe=' + result.receipt;
+      removal.hidden = false;
+    }
+    form.reset();
+  } catch (error) { message.textContent = error.message || 'Something went wrong. Please try again.'; }
+  finally { submit.disabled = false; }
+});
+function showWaitlistMode() {
+  const receipt = location.hash.slice('#unsubscribe='.length);
+  const removing = location.hash.startsWith('#unsubscribe=') && receiptPattern.test(receipt);
+  form.hidden = removing;
+  unsubscribePanel.hidden = !removing;
+  if (removing) {
+    unsubscribeMessage.textContent = '';
+    unsubscribeButton.disabled = false;
+    document.querySelector('#release').scrollIntoView();
+  }
+}
+unsubscribeButton.addEventListener('click', async () => {
+  const receipt = location.hash.slice('#unsubscribe='.length);
+  if (!receiptPattern.test(receipt)) return;
+  unsubscribeButton.disabled = true;
+  unsubscribeMessage.textContent = 'Removing your email…';
+  try {
+    await waitlistRequest({ action: 'unsubscribe', receipt });
+    unsubscribeMessage.textContent = 'Your email has been removed from the list.';
+    removal.hidden = true;
+    message.textContent = '';
+  } catch (error) {
+    unsubscribeMessage.textContent = error.message || 'Please try again.';
+    unsubscribeButton.disabled = false;
+  }
+});
+window.addEventListener('hashchange', showWaitlistMode);
+showWaitlistMode();

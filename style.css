@@ -15,3 +15,30 @@ footer{max-width:1440px;margin:auto;border-top:1px solid var(--border);padding:2
 :root{--display:ParcelDisplay,Impact,"Arial Narrow",sans-serif}
 h1{letter-spacing:-.025em}.wordmark{letter-spacing:-.4px}
 @media(max-width:700px){.hero h1{letter-spacing:-.018em}}
+
+/* Steam notification sign-up */
+.waitlist-box { display: block; align-self: center; }
+.waitlist-heading { display: flex; align-items: center; gap: 12px; }
+.waitlist-heading > div { min-width: 0; }
+.waitlist-box form { margin-top: 24px; }
+.waitlist-box label { display: block; color: #e1d8cc; font-size: .85rem; font-weight: 600; margin-bottom: 8px; }
+.waitlist-input { display: flex; flex-wrap: wrap; gap: 9px; }
+.waitlist-input input { flex: 1 1 185px; min-width: 0; width: 100%; padding: 12px 13px; border: 1px solid #514741; border-radius: 2px; background: #110f0e; color: #f4e9dd; font: inherit; }
+.waitlist-input input::placeholder { color: #a89b91; }
+.waitlist-input input:focus-visible, .waitlist-box input[type=checkbox]:focus-visible { outline: 2px solid #f17968; outline-offset: 3px; }
+.waitlist-input .btn { flex: 1 0 auto; justify-content: center; min-height: 47px; }
+.waitlist-box .consent { display: flex; align-items: flex-start; gap: 9px; margin-top: 14px; font-weight: 400; line-height: 1.5; }
+.consent input { accent-color: #cb4036; margin: 4px 0 0; flex: 0 0 auto; }
+.waitlist-box .consent span { color: #d4cbc0; font-size: .84rem; }
+.waitlist-box .waitlist-note { font-size: .75rem; line-height: 1.6; color: #b9ada1; margin: 12px 0 0; }
+.waitlist-message, #unsubscribe-message { color: #f2c0aa; font-size: .85rem; line-height: 1.6; margin: 12px 0 0; }
+.waitlist-message:empty, #unsubscribe-message:empty { display: none; }
+.waitlist-box a { color: #f17968; text-decoration: underline; }
+#waitlist-removal, #unsubscribe-panel { font-size: .85rem; margin-top: 12px; line-height: 1.6; }
+#unsubscribe-panel .btn { margin: 12px 0; }
+.waitlist-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+[hidden] { display: none !important; }
+.btn:disabled { opacity: .65; cursor: wait; }
+.waitlist-box { flex: 1 1 470px; max-width: 510px; width: 100%; }
+.release-copy { flex: 1 1 420px; }
+@media(max-width:700px){.waitlist-box,.release-copy{flex:0 1 auto;max-width:none}.waitlist-input{flex-direction:column}.waitlist-input input{flex:auto}.waitlist-input .btn{width:100%}}
